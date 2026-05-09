@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pool Cost Calculator - Derro Water Solutions</title>
+    <meta name="description" content="Calculate estimated costs for your swimming pool construction project with our interactive cost calculator. Get instant estimates for residential and commercial pools.">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <style>
+        .calculator-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--gray-300);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--white);
+            border: 2px solid var(--gray-300);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-item:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.75rem;
+            transform: scale(1.2);
+        }
+        
+        .checkbox-item.checked {
+            background: var(--light-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .calculate-btn {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .calculate-btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+        
+        .result-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .result-section.show {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cost-breakdown {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cost-item:last-child {
+            border-bottom: none;
+            padding-top: 1rem;
+            border-top: 2px solid var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--primary-blue);
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">💧 Derro Water Solutions</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="cost-calculator.html" class="nav-link">Cost Calculator</a></li>
+                <li><a href="contact.html" class="cta-button">Get Quote</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Pool Cost Calculator</h1>
+                <p class="tagline">Get Instant Estimates for Your Dream Pool</p>
+                <p>Use our interactive calculator to get an instant estimate for your swimming pool construction project. Simply input your requirements and receive a detailed cost breakdown.</p>
+            </div>
+            <div class="hero-image">
+                <img src="images/calculator-hero.jpg" alt="Pool Cost Calculator">
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Calculate Your Pool Cost</h2>
+                <p class="section-subtitle">Get an Instant Estimate in Minutes</p>
+            </div>
+            
+            <div class="calculator-section">
+                <form id="calculatorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="poolType">Pool Type *</label>
+                            <select id="poolType" required>
+                                <option value="">Select Pool Type</option>
+                                <option value="residential">Residential Pool</option>
+                                <option value="commercial">Commercial Pool</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="shape">Pool Shape *</label>
+                            <select id="shape" required>
+                                <option value="">Select Shape</option>
+                                <option value="rectangle">Rectangle</option>
+                                <option value="custom">Custom/Freeform</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="length">Length (feet) *</label>
+                            <input type="number" id="length" min="10" max="100" step="1" required placeholder="Enter length in feet">
+                        </div>
+                        <div class="form-group">
+                            <label for="width">Width (feet) *</label>
+                            <input type="number" id="width" min="8" max="50" step="1" required placeholder="Enter width in feet">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="depth">Average Depth (feet) *</label>
+                        <input type="number" id="depth" min="3" max="12" step="0.5" required placeholder="Enter average depth in feet">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Additional Features (Optional)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lighting">
+                                <label for="lighting">LED Lighting (+₹50,000)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="heating">
+                                <label for="heating">Heating System (+₹1,00,000)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="waterfall">
+                                <label for="waterfall">Waterfall Feature (+₹75,000)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="spa">
+                                <label for="spa">Integrated Spa (+₹2,00,000)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="automation">
+                                <label for="automation">Smart Automation (+₹60,000)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cover">
+                                <label for="cover">Automatic Cover (+₹80,000)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="calculateBtn" class="calculate-btn">Calculate Pool Cost</button>
+                </form>
+            </div>
+            
+            <!-- Results Section -->
+            <div id="calculatorResult" class="result-section">
+                <div class="cost-breakdown">
+                    <h3 style="text-align: center; color: var(--text-dark); margin-bottom: 2rem;">Estimated Cost Breakdown</h3>
+                    <div id="costDetails">
+                        <!-- Cost details will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Information Section -->
+    <section class="section features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Understanding Your Estimate</h2>
+                <p class="section-subtitle">What's Included in Your Pool Cost</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🏗️</div>
+                    <h3 class="card-title">Base Construction</h3>
+                    <p class="card-description">Excavation, concrete work, waterproofing, and basic finishing materials.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3 class="card-title">Basic Equipment</h3>
+                    <p class="card-description">Standard pump, filter system, and basic plumbing installation.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔧</div>
+                    <h3 class="card-title">Installation Labor</h3>
+                    <p class="card-description">Professional installation by certified technicians and pool builders.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3 class="card-title">Permits & Testing</h3>
+                    <p class="card-description">Required permits, inspections, and water testing/commissioning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Factors Affecting Cost -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Factors That May Affect Final Cost</h2>
+                <p class="section-subtitle">Important Considerations for Accurate Budgeting</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="card">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">📍 Site Conditions</h4>
+                    <p>Soil type, accessibility, slope, and location may impact excavation and construction costs.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">🎨 Material Selection</h4>
+                    <p>Premium tiles, glass finishes, or natural stone will increase the base cost estimate.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">🏗️ Design Complexity</h4>
+                    <p>Intricate designs, multiple levels, or complex features require additional labor and materials.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">📋 Local Regulations</h4>
+                    <p>Specific local requirements, permits, or inspections may affect the overall project cost.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Ready for an Exact Quote?</h2>
+            <p>Get a detailed, personalized quote from our pool construction experts</p>
+            <a href="contact.html" class="primary-btn">Request Detailed Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Derro Water Solutions</h3>
+                <p>Your trusted partner for swimming pool construction, maintenance, and installation services with over 15 years of excellence.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="services/construction.html">Pool Construction</a></li>
+                    <li><a href="services/maintenance.html">Maintenance</a></li>
+                    <li><a href="services/equipment.html">Equipment</a></li>
+                    <li><a href="services/cleaning.html">Cleaning</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📞 +91 7568625445</p>
+                <p>📧 info@derrowatersolution.in</p>
+                <p>📍 Arihant Complex, Bedla Badgoan Link Road, Udaipur</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Derro Water Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

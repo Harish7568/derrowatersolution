@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Derro Water Solutions</title>
+    <meta name="description" content="Premium pool equipment and products including pumps, filters, lighting, heating systems, and accessories from leading brands.">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <style>
+        .products-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .category-tab {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 2px solid var(--gray-300);
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .category-tab:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .category-tab.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 3rem;
+            position: relative;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-brand {
+            color: var(--primary-blue);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        .product-features {
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+        }
+        
+        .feature-item::before {
+            content: "✓";
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .btn-enquire {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .btn-enquire:hover {
+            background: var(--dark-blue);
+        }
+        
+        .btn-details {
+            background: transparent;
+            color: var(--primary-blue);
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary-blue);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .btn-details:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .no-products {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+            font-size: 1.125rem;
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .category-tabs {
+                gap: 0.5rem;
+            }
+            
+            .category-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">💧 Derro Water Solutions</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="cost-calculator.html" class="nav-link">Cost Calculator</a></li>
+                <li><a href="contact.html" class="cta-button">Get Quote</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Premium Pool Products</h1>
+                <p class="tagline">Quality Equipment for Perfect Pools</p>
+                <p>Discover our extensive range of high-quality pool equipment and accessories from leading international brands. From energy-efficient pumps to advanced filtration systems, we have everything you need to maintain and enhance your swimming pool.</p>
+            </div>
+            <div class="hero-image">
+                <img src="images/products-hero.jpg" alt="Pool Products and Equipment">
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Product Categories</h2>
+                <p class="section-subtitle">Browse Our Premium Collection</p>
+            </div>
+            
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">All Products</button>
+                <button class="category-tab" data-category="pumps">Pumps</button>
+                <button class="category-tab" data-category="filters">Filters</button>
+                <button class="category-tab" data-category="lighting">Lighting</button>
+                <button class="category-tab" data-category="heating">Heating</button>
+                <button class="category-tab" data-category="accessories">Accessories</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Pump Product 1 -->
+                <div class="product-card" data-category="pumps">
+                    <img src="https://images.unsplash.com/photo-1584294659953-5d75319fc989?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Variable Speed Pump" class="product-image">
+                    <span class="product-badge">Bestseller</span>
+                    <div class="product-content">
+                        <div class="product-brand">Hayward</div>
+                        <h3 class="product-name">Super Pump Variable Speed</h3>
+                        <p class="product-description">Energy-efficient variable speed pump with advanced technology for maximum performance and minimum energy consumption.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Up to 80% energy savings</div>
+                            <div class="feature-item">Quiet operation</div>
+                            <div class="feature-item">8 programmable speeds</div>
+                        </div>
+                        <div class="product-price">₹45,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Product 1 -->
+                <div class="product-card" data-category="filters">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a7a7033718?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cartridge Filter System" class="product-image">
+                    <span class="product-badge">Premium</span>
+                    <div class="product-content">
+                        <div class="product-brand">Pentair</div>
+                        <h3 class="product-name">Cartridge Filter System</h3>
+                        <p class="product-description">High-capacity cartridge filter with advanced filtration technology for crystal clear water.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Easy maintenance</div>
+                            <div class="feature-item">Superior filtration</div>
+                            <div class="feature-item">Corrosion-resistant</div>
+                        </div>
+                        <div class="product-price">₹35,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lighting Product 1 -->
+                <div class="product-card" data-category="lighting">
+                    <img src="https://images.unsplash.com/photo-1558628034-dc9c61097453?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="LED Pool Light" class="product-image">
+                    <div class="product-content">
+                        <div class="product-brand">Jandy</div>
+                        <h3 class="product-name">LED Pool Light</h3>
+                        <p class="product-description">Color-changing LED pool light with multiple color options and remote control functionality.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Multiple color options</div>
+                            <div class="feature-item">Energy efficient</div>
+                            <div class="feature-item">Remote controlled</div>
+                        </div>
+                        <div class="product-price">₹12,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heating Product 1 -->
+                <div class="product-card" data-category="heating">
+                    <div class="product-image">
+                        🔥
+                        <span class="product-badge">Eco-Friendly</span>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">Rheem</div>
+                        <h3 class="product-name">Solar Pool Heater</h3>
+                        <p class="product-description">Environmentally friendly solar heating system that uses renewable energy to heat your pool.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Zero operating costs</div>
+                            <div class="feature-item">Eco-friendly</div>
+                            <div class="feature-item">Extended swimming season</div>
+                        </div>
+                        <div class="product-price">₹85,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory Product 1 -->
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        🧹
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">Polaris</div>
+                        <h3 class="product-name">Robotic Pool Cleaner</h3>
+                        <p class="product-description">Automatic robotic pool cleaner that thoroughly cleans pool surfaces with minimal effort.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Automatic cleaning</div>
+                            <div class="feature-item">Covers all surfaces</div>
+                            <div class="feature-item">Energy efficient</div>
+                        </div>
+                        <div class="product-price">₹55,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pump Product 2 -->
+                <div class="product-card" data-category="pumps">
+                    <div class="product-image">
+                        ⚙️
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">Sta-Rite</div>
+                        <h3 class="product-name">Single Speed Pump</h3>
+                        <p class="product-description">Reliable single-speed pump perfect for standard pool applications with proven performance.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Durable construction</div>
+                            <div class="feature-item">Easy installation</div>
+                            <div class="feature-item">Low maintenance</div>
+                        </div>
+                        <div class="product-price">₹25,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Product 2 -->
+                <div class="product-card" data-category="filters">
+                    <div class="product-image">
+                        🔍
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">Hayward</div>
+                        <h3 class="product-name">Sand Filter System</h3>
+                        <p class="product-description">Traditional sand filter system with proven reliability and easy maintenance.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Low maintenance</div>
+                            <div class="feature-item">Long-lasting media</div>
+                            <div class="feature-item">Cost-effective</div>
+                        </div>
+                        <div class="product-price">₹28,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lighting Product 2 -->
+                <div class="product-card" data-category="lighting">
+                    <div class="product-image">
+                        💡
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">IntelliBrite</div>
+                        <h3 class="product-name">Fiber Optic Lighting</h3>
+                        <p class="product-description">Advanced fiber optic lighting system with stunning visual effects and color patterns.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Multiple patterns</div>
+                            <div class="feature-item">Safe low voltage</div>
+                            <div class="feature-item">Customizable</div>
+                        </div>
+                        <div class="product-price">₹75,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heating Product 2 -->
+                <div class="product-card" data-category="heating">
+                    <div class="product-image">
+                        🔥
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">Hayward</div>
+                        <h3 class="product-name">Gas Pool Heater</h3>
+                        <p class="product-description">High-efficiency gas heater for rapid heating and precise temperature control.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Fast heating</div>
+                            <div class="feature-item">Precise control</div>
+                            <div class="feature-item">Low emissions</div>
+                        </div>
+                        <div class="product-price">₹95,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory Product 2 -->
+                <div class="product-card" data-category="accessories">
+                    <div class="product-image">
+                        🛡️
+                    </div>
+                    <div class="product-content">
+                        <div class="product-brand">Coverstar</div>
+                        <h3 class="product-name">Automatic Pool Cover</h3>
+                        <p class="product-description">Automatic safety cover system with remote control operation for convenience and safety.</p>
+                        <div class="product-features">
+                            <div class="feature-item">Enhanced safety</div>
+                            <div class="feature-item">Energy saving</div>
+                            <div class="feature-item">Remote operation</div>
+                        </div>
+                        <div class="product-price">₹1,25,000</div>
+                        <div class="product-actions">
+                            <a href="#contact" class="btn-enquire">Enquire Now</a>
+                            <a href="#" class="btn-details">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-products" id="noProducts" style="display: none;">
+                <p>No products found in this category. Please try selecting a different category.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="section features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Premium Brands We Trust</h2>
+                <p class="section-subtitle">Partnering with Industry Leaders</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; max-width: 800px; margin: 0 auto;">
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏭</div>
+                    <h4>Hayward</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏭</div>
+                    <h4>Pentair</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏭</div>
+                    <h4>Jandy</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏭</div>
+                    <h4>Polaris</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service & Support -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Service & Support</h2>
+                <p class="section-subtitle">Complete After-Sales Support</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🔧</div>
+                    <h3 class="card-title">Professional Installation</h3>
+                    <p class="card-description">Expert installation by certified technicians ensuring optimal performance and longevity.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛠️</div>
+                    <h3 class="card-title">Regular Maintenance</h3>
+                    <p class="card-description">Comprehensive maintenance plans to keep your equipment running efficiently.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3 class="card-title">Emergency Support</h3>
+                    <p class="card-description">24/7 emergency support for critical equipment failures and repairs.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3 class="card-title">Warranty Services</h3>
+                    <p class="card-description">Complete warranty support and claims assistance for all products.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Need Help Choosing the Right Products?</h2>
+            <p>Get expert consultation from our pool equipment specialists</p>
+            <a href="contact.html" class="primary-btn">Consult with Experts</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Derro Water Solutions</h3>
+                <p>Your trusted partner for swimming pool construction, maintenance, and installation services with over 15 years of excellence.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="services/construction.html">Pool Construction</a></li>
+                    <li><a href="services/maintenance.html">Maintenance</a></li>
+                    <li><a href="services/equipment.html">Equipment</a></li>
+                    <li><a href="services/cleaning.html">Cleaning</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📞 +91 7568625445</p>
+                <p>📧 info@derrowatersolution.in</p>
+                <p>📍 Arihant Complex, Bedla Badgoan Link Road, Udaipur</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Derro Water Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
